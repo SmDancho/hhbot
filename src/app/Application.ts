@@ -62,7 +62,8 @@ export class Application {
 			this.logger,
 			this.oauth,
 			this.bot.getTelegraf(),
-			this.hhApi
+			this.hhApi,
+			this.configService
 		);
 		this.callbackServer.start();
 	}

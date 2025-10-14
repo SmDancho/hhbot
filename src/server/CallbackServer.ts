@@ -5,6 +5,7 @@ import type { ILoggerService } from '../services/LoggerService';
 import type { OAuthService } from '../services/OAuthService';
 import type { Telegraf, Context } from 'telegraf';
 import { HhApiService } from '../services/HhApiService';
+import { ConfigService } from '../config/ConfigService';
 
 export class CallbackServer {
 	private readonly server: http.Server;
@@ -14,7 +15,8 @@ export class CallbackServer {
 		private readonly logger: ILoggerService,
 		private readonly oauth: OAuthService,
 		private readonly bot: Telegraf<Context>,
-		private hh: HhApiService
+		private hh: HhApiService,
+		private configService: ConfigService
 	) {
 		this.server = http.createServer(this.handleRequest.bind(this));
 	}
@@ -30,12 +32,7 @@ export class CallbackServer {
 				res.end('Bad Request');
 				return;
 			}
-			const url = new URL(req.url, `http://localhost:${this.port}`);
-			// if (url.pathname !== '/') {
-			// 	res.statusCode = 404;
-			// 	res.end('Not Found');
-			// 	return;
-			// }
+			const url = new URL(req.url, `${this.configService.getHhRedirectUri()}`);
 			const code = url.searchParams.get('code');
 			const state = url.searchParams.get('state');
 			if (!code || !state) {
