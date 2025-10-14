@@ -38,7 +38,7 @@ export class ConfigService implements IConfigService {
 	}
 
 	public getHhRedirectUri(): string {
-		const v = this.env.HH_REDIRECT_URI;
+		const v = this.env.HH_REDIRECT_URI || 'http://localhost:80';
 		if (!v) throw new Error('HH_REDIRECT_URI is not set');
 		return v;
 	}
